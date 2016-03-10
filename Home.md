@@ -11,7 +11,7 @@ var Long = ProtoBuf.Long;  // as well as Long.js (not used in this example)
 ```
 
 
-javascript
+html javascript
 ```
 <script type="text/javascript" src="/long.min.js"></script><!--Load order -->
 <script type="text/javascript" src="/bytebuffer.min.js"></script><!--Load order -->
