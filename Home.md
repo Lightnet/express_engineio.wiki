@@ -16,7 +16,28 @@ javascript
 dcodeIO.ProtoBuf;
 dcodeIO.ByteBuffer;
 ```
+# ByteBuffer
 
+nodejs/javascript
+```
+var bb = new ByteBuffer();
+bb.writeIString("Hello world!");
+bb.flip();
+engineio.send(bb.toArrayBuffer());
+```
+nodejs/javascript
+```
+engineio.on('message', function(data){
+    try{
+        var source = new ByteBuffer.wrap(data);
+        source.flip()
+        console.log(source.readIString());
+    }catch(error){
+        console.log("error :"+error);
+    }
+});
+```
+Note read more about the byte buffer to used the function the right way.
 
 # ProtoBuf
 
@@ -28,7 +49,9 @@ message Message {
 ```
 
 ```
-var ProtoBuf = dcodeIO.ProtoBuf;
+var ProtoBuf = dcodeIO.ProtoBuf; //javascript
+var ProtoBuf = require("protobufjs"); //nodejs
+
 var Message = ProtoBuf.loadProtoFile("/example.proto").build("Message");
 var msg = new Message('hello world message');
 engineio.send(msg.toArrayBuffer());
@@ -41,7 +64,7 @@ engineio.on('message', function(data){
         var msg = Message.decode(data);
          console.log("msg:" + msg.text);
     }catch(error){
-        //console.log("error :"+error);
+        console.log("error :"+error);
     }
 });
 
