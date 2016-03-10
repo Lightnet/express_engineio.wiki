@@ -20,6 +20,11 @@ dcodeIO.ByteBuffer;
 
 nodejs/javascript
 ```
+var ByteBuffer = dcodeIO.ByteBuffer; //javascript
+
+var ProtoBuf = require("protobufjs"); //nodejs
+var ByteBuffer = ProtoBuf.ByteBuffer; //nodejs // ProtoBuf.js uses and also exposes ByteBuffer.js
+
 var bb = new ByteBuffer();
 bb.writeIString("Hello world!");
 bb.flip();
