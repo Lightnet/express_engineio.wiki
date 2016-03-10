@@ -2,6 +2,8 @@ Welcome to the express_engineio wiki!
 
 To keep the engine.io to test what format to used buffer.
 
+[bytebuffer.js](https://github.com/dcodeIO/bytebuffer.js)
+[bytebuffer API](https://github.com/dcodeIO/bytebuffer.js/wiki/API)
 
 nodejs
 ```
