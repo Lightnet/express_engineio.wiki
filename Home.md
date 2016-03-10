@@ -13,8 +13,14 @@ var Long = ProtoBuf.Long;  // as well as Long.js (not used in this example)
 
 javascript
 ```
-dcodeIO.ProtoBuf;
-dcodeIO.ByteBuffer;
+<script type="text/javascript" src="/long.min.js"></script><!--Load order -->
+<script type="text/javascript" src="/bytebuffer.min.js"></script><!--Load order -->
+<script type="text/javascript" src="/protobuf.min.js"></script><!--Load order -->
+<script type="text/javascript">
+// Initialize ProtoBuf.js
+var ProtoBuf = dcodeIO.ProtoBuf;
+var ByteBuffer = dcodeIO.ByteBuffer;
+</script>
 ```
 # ByteBuffer
 
