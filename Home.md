@@ -18,7 +18,7 @@ dcodeIO.ByteBuffer;
 ```
 # ByteBuffer
 
-nodejs/javascript
+nodejs/javascript send
 ```
 var ByteBuffer = dcodeIO.ByteBuffer; //javascript
 
@@ -30,7 +30,7 @@ bb.writeIString("Hello world!");
 bb.flip();
 engineio.send(bb.toArrayBuffer());
 ```
-nodejs/javascript
+nodejs/javascript receive
 ```
 engineio.on('message', function(data){
     try{
@@ -53,6 +53,7 @@ message Message {
 }
 ```
 
+nodejs/javascript send
 ```
 var ProtoBuf = dcodeIO.ProtoBuf; //javascript
 var ProtoBuf = require("protobufjs"); //nodejs
@@ -62,6 +63,7 @@ var msg = new Message('hello world message');
 engineio.send(msg.toArrayBuffer());
 ```
 
+nodejs/javascript receive
 ```
 var Message = ProtoBuf.loadProtoFile("/example.proto").build("Message");
 engineio.on('message', function(data){
